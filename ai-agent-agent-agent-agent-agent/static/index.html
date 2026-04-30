@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI 商品上架与合规审核 Agent</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Agent flow">
+        <div class="brand">
+          <span class="brand-mark">AI</span>
+          <span>
+            <strong>ListingOps</strong>
+            <small>Compliance Agent</small>
+          </span>
+        </div>
+        <ol class="flow-list">
+          <li><span>1</span>信息抽取</li>
+          <li><span>2</span>规则理解</li>
+          <li><span>3</span>文案生成</li>
+          <li><span>4</span>质检自检</li>
+        </ol>
+        <div class="status-box">
+          <span class="dot" id="healthDot"></span>
+          <span id="healthText">连接中</span>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <h1>商品上架与合规审核</h1>
+            <p>上传供应商资料，生成平台合规文案和审核建议。</p>
+          </div>
+          <button class="ghost-button" id="loadSampleButton" type="button">载入样例</button>
+        </header>
+
+        <section class="workspace-grid">
+          <form class="input-panel" id="analyzeForm">
+            <label class="field-label" for="platformSelect">目标平台</label>
+            <select id="platformSelect" name="platform"></select>
+
+            <label class="field-label">输出语言</label>
+            <div class="locale-grid">
+              <label><input type="checkbox" value="en-US" checked /> English</label>
+              <label><input type="checkbox" value="zh-CN" checked /> 中文</label>
+              <label><input type="checkbox" value="es-ES" /> Español</label>
+              <label><input type="checkbox" value="de-DE" /> Deutsch</label>
+              <label><input type="checkbox" value="fr-FR" /> Français</label>
+            </div>
+
+            <label class="field-label" for="audienceInput">目标人群</label>
+            <input id="audienceInput" name="target_audience" value="home and lifestyle shoppers" />
+
+            <label class="field-label" for="fileInput">商品图片 / 文档 / 表格</label>
+            <label class="dropzone" for="fileInput">
+              <input id="fileInput" type="file" name="files" multiple />
+              <span class="drop-icon">+</span>
+              <strong>选择文件</strong>
+              <small>支持图片、CSV、XLSX、PDF、DOCX、TXT</small>
+            </label>
+            <ul class="file-list" id="fileList"></ul>
+
+            <label class="field-label" for="notesInput">补充资料</label>
+            <textarea id="notesInput" name="notes" rows="9" placeholder="例如：品名、材质、尺寸、用途、包装清单、认证文件、禁用词线索"></textarea>
+
+            <button class="primary-button" id="runButton" type="submit">
+              <span class="button-icon">▶</span>
+              开始审核生成
+            </button>
+          </form>
+
+          <section class="output-panel" aria-live="polite">
+            <div class="empty-state" id="emptyState">
+              <h2>等待商品资料</h2>
+              <p>结果会显示字段抽取、合规风险、多语言 Listing 和 QA 建议。</p>
+            </div>
+
+            <div class="result-view hidden" id="resultView">
+              <div class="result-header">
+                <div>
+                  <span class="eyebrow">QA Score</span>
+                  <strong id="qaScore">0</strong>
+                </div>
+                <span class="status-pill" id="qaStatus">needs_review</span>
+              </div>
+
+              <div class="tab-row" role="tablist">
+                <button class="tab active" type="button" data-tab="facts">字段</button>
+                <button class="tab" type="button" data-tab="compliance">合规</button>
+                <button class="tab" type="button" data-tab="copy">文案</button>
+                <button class="tab" type="button" data-tab="qa">质检</button>
+                <button class="tab" type="button" data-tab="trace">链路</button>
+              </div>
+
+              <div class="tab-panel" id="factsPanel"></div>
+              <div class="tab-panel hidden" id="compliancePanel"></div>
+              <div class="tab-panel hidden" id="copyPanel"></div>
+              <div class="tab-panel hidden" id="qaPanel"></div>
+              <div class="tab-panel hidden" id="tracePanel"></div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

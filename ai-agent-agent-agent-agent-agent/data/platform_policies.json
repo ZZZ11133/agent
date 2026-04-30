@@ -1,0 +1,99 @@
+{
+  "amazon_us": {
+    "display_name": "Amazon US",
+    "required_fields": ["product_name", "brand", "category", "materials", "dimensions", "package_includes"],
+    "title_max_chars": 200,
+    "bullet_max_chars": 500,
+    "prohibited_terms": [
+      "FDA approved",
+      "cure",
+      "treat disease",
+      "guaranteed weight loss",
+      "best in the world",
+      "100% safe",
+      "permanent cure",
+      "replica",
+      "counterfeit"
+    ],
+    "restricted_brand_terms": ["Apple", "iPhone", "Disney", "Nike", "LEGO", "Stanley", "YETI"],
+    "category_requirements": {
+      "electronics": ["FCC", "RoHS"],
+      "battery": ["UN38.3", "MSDS"],
+      "toy": ["CPSIA", "ASTM F963"],
+      "baby": ["CPSIA"],
+      "food_contact": ["LFGB", "FDA food contact"],
+      "cosmetic": ["ingredient list", "safety data"],
+      "medical": ["510(k) or exemption review"]
+    },
+    "policy_notes": "Avoid medical, safety, superiority, counterfeit, or unverifiable certification claims. Compatibility with famous brands should be phrased as compatibility, not affiliation."
+  },
+  "ebay": {
+    "display_name": "eBay",
+    "required_fields": ["product_name", "brand", "category", "condition", "materials", "dimensions"],
+    "title_max_chars": 80,
+    "bullet_max_chars": 450,
+    "prohibited_terms": [
+      "replica",
+      "counterfeit",
+      "knockoff",
+      "unauthorized copy",
+      "miracle cure",
+      "guaranteed cure"
+    ],
+    "restricted_brand_terms": ["Apple", "Rolex", "Disney", "Nike", "LEGO"],
+    "category_requirements": {
+      "electronics": ["FCC"],
+      "battery": ["UN38.3", "MSDS"],
+      "toy": ["age grading", "safety warning"],
+      "cosmetic": ["ingredient list"]
+    },
+    "policy_notes": "Keep titles concise, avoid counterfeit language, and disclose condition, compatibility, and safety details accurately."
+  },
+  "temu": {
+    "display_name": "Temu",
+    "required_fields": ["product_name", "category", "materials", "dimensions", "package_includes", "certifications"],
+    "title_max_chars": 150,
+    "bullet_max_chars": 420,
+    "prohibited_terms": [
+      "cure",
+      "FDA approved",
+      "100% safe",
+      "authentic brand",
+      "same as original",
+      "replica"
+    ],
+    "restricted_brand_terms": ["Apple", "Disney", "Nike", "LEGO", "Stanley"],
+    "category_requirements": {
+      "electronics": ["CE", "FCC", "RoHS"],
+      "battery": ["UN38.3", "MSDS"],
+      "toy": ["CPC", "CPSIA"],
+      "food_contact": ["LFGB", "FDA food contact"],
+      "textile": ["fiber content", "care label"]
+    },
+    "policy_notes": "Temu listings should include clear specifications, package contents, and compliance documents where the category requires them."
+  },
+  "tiktok_shop_us": {
+    "display_name": "TikTok Shop US",
+    "required_fields": ["product_name", "brand", "category", "materials", "dimensions"],
+    "title_max_chars": 255,
+    "bullet_max_chars": 450,
+    "prohibited_terms": [
+      "cure",
+      "treat disease",
+      "medical grade",
+      "FDA approved",
+      "guaranteed result",
+      "counterfeit",
+      "replica"
+    ],
+    "restricted_brand_terms": ["Apple", "Disney", "Nike", "LEGO", "Stanley", "YETI"],
+    "category_requirements": {
+      "electronics": ["FCC"],
+      "battery": ["UN38.3", "MSDS"],
+      "toy": ["CPSIA", "age grading"],
+      "cosmetic": ["ingredient list", "safety data"],
+      "food_contact": ["FDA food contact"]
+    },
+    "policy_notes": "TikTok Shop content should avoid medical claims, misleading guarantees, and unsupported affiliation with famous brands."
+  }
+}
